@@ -1,0 +1,113 @@
+.about-page {
+  margin: 48px auto 0;
+  width: 91%;
+  max-width: 690px;
+  font: 17px/2 $ui-font;
+}
+.about-page h1,
+.about-page h2 {
+  font-family: $title-font;
+  line-height: 1.45;
+}
+.about-page h1 {
+  margin: 0 0 24px;
+  font-size: 38px;
+}
+.about-page .post-content {
+  padding: 0;
+  text-align: left;
+}
+.about-page .post-content h2 {
+  font-size: 23px;
+  margin: 1.45em 0 0.65em;
+  padding: 0;
+}
+.about-page .post-content h2::before {
+  content: none;
+}
+.about-page .post-content p {
+  margin: 0.85em 0;
+}
+.about-page .post-content a:not(.headerlink) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.post-content p,
+.post-copyright a {
+  overflow-wrap: anywhere;
+}
+.post-wrap .archive-item-link {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.archive .archive-item {
+  margin: 0;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.archive .archive-item .archive-item-date {
+  flex: none;
+  color: var(--soft);
+  font: 15px Georgia, serif;
+}
+.archive,
+.categories,
+.tags {
+  font-family: $ui-font;
+  font-size: 16px;
+}
+.archive .post-title,
+.categories .post-title,
+.tags .post-title,
+.archive h3,
+.categories h3,
+.tags h3 {
+  font-family: $title-font;
+}
+.categories .post-title,
+.tags .post-title {
+  overflow-wrap: anywhere;
+  font-size: clamp(24px, 4.2vw, 32px);
+  margin: 0;
+}
+.categories h3 svg {
+  color: var(--warm);
+  margin-right: 0.2em;
+  vertical-align: -0.05em;
+}
+.archive h3 {
+  font-size: 23px;
+  line-height: 1.4;
+  margin: 1em 0 0.25em;
+  color: var(--warm);
+}
+.archive h3:first-child {
+  margin-top: 0.5em;
+}
+.archive .pagination a {
+  color: var(--soft);
+}
+@media (max-width: 780px) {
+  .main > .archive {
+    width: calc(100% - 40px);
+  }
+  .about-page {
+    width: calc(100% - 40px);
+    margin-top: 32px;
+    font-size: 16px;
+  }
+  .about-page h1 {
+    font-size: 32px;
+  }
+  .about-page .post-content h2 {
+    font-size: 21px;
+  }
+  .archive .archive-item-date {
+    display: none;
+  }
+}

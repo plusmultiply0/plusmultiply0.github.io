@@ -3,20 +3,22 @@
 <head>
     <meta charset="UTF-8">
 <meta name="viewport"
-      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+      content="width=device-width, initial-scale=1.0">
 <meta http-equiv="X-UA-Compatible" content="ie=edge">
 
     <meta name="author" content="plusmultiply0">
 
 
 
-    <meta name="description" content="personal blog">
+    <meta name="description" content="plusmultiply0 的个人博客，记录编程实践、读书心得和每年的生活。">
 
 
     <meta name="keywords" content="blog,notes,life">
 
 
-<title>Category: personal | plusmultiply0&#39;s blog</title>
+<title>关于我 | plusmultiply0&#39;s blog</title>
+
+<link rel="alternate" type="application/atom+xml" title="plusmultiply0&#39;s blog" href="/atom.xml">
 
 
 
@@ -34,9 +36,9 @@
 
     <!-- scripts list from _config.yml -->
     
-    <script src="/js/script.js"></script>
+    <script defer src="/js/script.js"></script>
     
-    <script src="/js/tocbot.min.js"></script>
+    <script defer src="/js/tocbot.min.js"></script>
     
 
 
@@ -47,86 +49,63 @@
     
 
 
-<meta name="generator" content="Hexo 4.2.1"><link rel="alternate" href="/atom.xml" title="plusmultiply0's blog" type="application/atom+xml">
-</head>
+<meta name="generator" content="Hexo 4.2.1"></head>
 <body>
     <div class="wrapper">
-        <header>
-    <nav class="navbar">
-        <div class="container">
-            <div class="navbar-header header-logo"><a href="/">Plusmultiply0&#39;s Blog</a></div>
-            <div class="menu navbar-right">
-                
-                    <a class="menu-item" href="/archives">Archives</a>
-                
-                    <a class="menu-item" href="/category">Categories</a>
-                
-                    <a class="menu-item" href="/tag">Tags</a>
-                
-                    <a class="menu-item" href="/about">About</a>
-                
-                <input id="switch_default" type="checkbox" class="switch_default">
-                <label for="switch_default" class="toggleBtn"></label>
-            </div>
-        </div>
+        
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header site-frame">
+    <a class="brand" href="/" aria-label="plusmultiply0 的首页">
+        <img width="40" height="40" src="/image/avatar.jpg" alt="">
+        <span>plusmultiply0</span>
+    </a>
+    <nav aria-label="主导航">
+        
+            <a href="/">首页</a>
+        
+            <a href="/posts/">文章</a>
+        
+            <a href="/reading/">读书</a>
+        
+            <a href="/years/">年记</a>
+        
+            <a href="/about/" aria-current="page">关于</a>
+        
     </nav>
-
-    
-    <nav class="navbar-mobile" id="nav-mobile">
-        <div class="container">
-            <div class="navbar-header">
-                <div>
-                    <a href="/">Plusmultiply0&#39;s Blog</a><a id="mobile-toggle-theme">·&nbsp;Light</a>
-                </div>
-                <div class="menu-toggle" onclick="mobileBtn()">&#9776; Menu</div>
-            </div>
-            <div class="menu" id="mobile-menu">
-                
-                    <a class="menu-item" href="/archives">Archives</a>
-                
-                    <a class="menu-item" href="/category">Categories</a>
-                
-                    <a class="menu-item" href="/tag">Tags</a>
-                
-                    <a class="menu-item" href="/about">About</a>
-                
-            </div>
-        </div>
-    </nav>
-
+    <button id="theme-toggle" type="button" hidden aria-label="切换深浅色">
+        <svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">
+            <path class="moon" d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/>
+            <g class="sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g>
+        </svg>
+    </button>
 </header>
-<script>
-    var mobileBtn = function f() {
-        var toggleMenu = document.getElementsByClassName("menu-toggle")[0];
-        var mobileMenu = document.getElementById("mobile-menu");
-        if(toggleMenu.classList.contains("active")){
-           toggleMenu.classList.remove("active")
-            mobileMenu.classList.remove("active")
-        }else{
-            toggleMenu.classList.add("active")
-            mobileMenu.classList.add("active")
-        }
-    }
-</script>
-        <div class="main">
-            <div class="container">
-    <article class="post-wrap page">
-        
-        <h2 class="post-title">About Me</h2>
-        
-        <section class="post-content">
-            <h1 id="关于我"><a href="#关于我" class="headerlink" title="| 关于我"></a>| 关于我</h1><p>大学三年生，目前在学习 Web 前后端开发！</p>
-<p>这里是我的个人博客，欢迎来交换友链;)</p>
 
-        </section>
-    </article>
+        <main class="main" id="main">
+            <article class="about-page">
+    <header>
+        <h1>关于我<span class="accent">。</span></h1>
+    </header>
+    <div class="post-content"><p>你好，我是 plusmultiply0，目前在读研。</p>
+<p>2020 年，我给这个博客写下了第一篇 <a href="/2020/05/28/hello-world/" title="Hello World">Hello World</a>。那时我在学前端，喜欢翻译技术文章。后来这里慢慢有了书单，也有了每年十二月写给自己的小结。</p>
+<h2 id="写点用得上的程序"><a href="#写点用得上的程序" class="headerlink" title="写点用得上的程序"></a>写点用得上的程序</h2><p>上大学时，我想在 RSS 阅读器里看到图书馆的通知，就给 <a href="/2020/07/19/pull-request-for-RSSHub/" title="RSSHub 写了一条订阅规则">RSSHub 写了一条订阅规则</a>。工作后，每天都要给表格里的数字换单位、排序号，我又<a href="/2024/02/22/use-vba-in-excel/" title="学了点 VBA">学了点 VBA</a>。</p>
+<p>有时候，动手的理由更简单。我想给 OpenCode 桌面版换张自己喜欢的背景图，于是做了一个<a href="https://github.com/plusmultiply0/oc_theme_editor" target="_blank" rel="noopener">换肤助手</a>。</p>
+<h2 id="读书和年终小结"><a href="#读书和年终小结" class="headerlink" title="读书和年终小结"></a>读书和年终小结</h2><a href="/2022/12/30/reading-summary-of-2022/" title="2022 年底">2022 年底</a>，我觉得下一年会很忙，估计读不了那么多书。结果到了<a href="/2023/12/29/reading-summary-of-2023/" title="第二年年底">第二年年底</a>，一数竟然读了 227 本。回头翻自己的记录，最有意思的就是这些当时没想到的事。
+
+<p>如果想顺着时间读，可以看看<a href="/2023/12/25/The-summary-and-reflection-of-university/" title="大学生活总结">大学生活总结</a>，再读读<a href="/2025/12/28/summary-of-2025/" title="重新回到学校的那一年">重新回到学校的那一年</a>。</p>
+<h2 id="在别处"><a href="#在别处" class="headerlink" title="在别处"></a>在别处</h2><p>我也在 <a href="https://github.com/plusmultiply0" target="_blank" rel="noopener">GitHub</a> 和 <a href="https://juejin.cn/user/43636196915773/posts" target="_blank" rel="noopener">掘金</a> 分享项目和文章。欢迎交换友链。</p>
+<p>友链 · <a href="https://chralpha.com" target="_blank" rel="noopener">ChrAlpha Blog</a></p>
 </div>
+</article>
 
-        </div>
-        <footer id="footer" class="footer">
-    <div class="copyright">
-        <span>© plusmultiply0 | Powered by <a href="https://hexo.io" target="_blank">Hexo</a> & <a href="https://github.com/Siricee/hexo-theme-Chic" target="_blank">Chic</a></span>
-    </div>
+        </main>
+        <footer id="footer" class="site-footer site-frame">
+    <span>© plusmultiply0 · Since 2020</span>
+    <nav aria-label="站外与订阅">
+        <a href="https://github.com/plusmultiply0" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://juejin.cn/user/43636196915773/posts" target="_blank" rel="noopener">掘金 ↗</a>
+        <a href="https://doc-site.works/" target="_blank" rel="noopener">doc-site.works ↗</a>
+        <a href="/atom.xml">订阅 RSS</a>
+    </nav>
 </footer>
 
     </div>

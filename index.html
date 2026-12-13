@@ -3,20 +3,22 @@
 <head>
     <meta charset="UTF-8">
 <meta name="viewport"
-      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+      content="width=device-width, initial-scale=1.0">
 <meta http-equiv="X-UA-Compatible" content="ie=edge">
 
     <meta name="author" content="plusmultiply0">
 
 
 
-    <meta name="description" content="personal blog">
+    <meta name="description" content="plusmultiply0 的个人博客，记录编程实践、读书心得和每年的生活。">
 
 
     <meta name="keywords" content="blog,notes,life">
 
 
 <title>plusmultiply0&#39;s blog</title>
+
+<link rel="alternate" type="application/atom+xml" title="plusmultiply0&#39;s blog" href="/atom.xml">
 
 
 
@@ -34,9 +36,9 @@
 
     <!-- scripts list from _config.yml -->
     
-    <script src="/js/script.js"></script>
+    <script defer src="/js/script.js"></script>
     
-    <script src="/js/tocbot.min.js"></script>
+    <script defer src="/js/tocbot.min.js"></script>
     
 
 
@@ -47,119 +49,192 @@
     
 
 
-<meta name="generator" content="Hexo 4.2.1"><link rel="alternate" href="/atom.xml" title="plusmultiply0's blog" type="application/atom+xml">
-</head>
+<meta name="generator" content="Hexo 4.2.1"></head>
 <body>
     <div class="wrapper">
-        <header>
-    <nav class="navbar">
-        <div class="container">
-            <div class="navbar-header header-logo"><a href="/">Plusmultiply0&#39;s Blog</a></div>
-            <div class="menu navbar-right">
-                
-                    <a class="menu-item" href="/archives">Archives</a>
-                
-                    <a class="menu-item" href="/category">Categories</a>
-                
-                    <a class="menu-item" href="/tag">Tags</a>
-                
-                    <a class="menu-item" href="/about">About</a>
-                
-                <input id="switch_default" type="checkbox" class="switch_default">
-                <label for="switch_default" class="toggleBtn"></label>
-            </div>
-        </div>
+        
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header site-frame">
+    <a class="brand" href="/" aria-label="plusmultiply0 的首页">
+        <img width="40" height="40" src="/image/avatar.jpg" alt="">
+        <span>plusmultiply0</span>
+    </a>
+    <nav aria-label="主导航">
+        
+            <a href="/" aria-current="page">首页</a>
+        
+            <a href="/posts/">文章</a>
+        
+            <a href="/reading/">读书</a>
+        
+            <a href="/years/">年记</a>
+        
+            <a href="/about/">关于</a>
+        
     </nav>
-
-    
-    <nav class="navbar-mobile" id="nav-mobile">
-        <div class="container">
-            <div class="navbar-header">
-                <div>
-                    <a href="/">Plusmultiply0&#39;s Blog</a><a id="mobile-toggle-theme">·&nbsp;Light</a>
-                </div>
-                <div class="menu-toggle" onclick="mobileBtn()">&#9776; Menu</div>
-            </div>
-            <div class="menu" id="mobile-menu">
-                
-                    <a class="menu-item" href="/archives">Archives</a>
-                
-                    <a class="menu-item" href="/category">Categories</a>
-                
-                    <a class="menu-item" href="/tag">Tags</a>
-                
-                    <a class="menu-item" href="/about">About</a>
-                
-            </div>
-        </div>
-    </nav>
-
+    <button id="theme-toggle" type="button" hidden aria-label="切换深浅色">
+        <svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">
+            <path class="moon" d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/>
+            <g class="sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g>
+        </svg>
+    </button>
 </header>
-<script>
-    var mobileBtn = function f() {
-        var toggleMenu = document.getElementsByClassName("menu-toggle")[0];
-        var mobileMenu = document.getElementById("mobile-menu");
-        if(toggleMenu.classList.contains("active")){
-           toggleMenu.classList.remove("active")
-            mobileMenu.classList.remove("active")
-        }else{
-            toggleMenu.classList.add("active")
-            mobileMenu.classList.add("active")
-        }
-    }
-</script>
-        <div class="main">
+
+        <main class="main" id="main">
             
-    <div class="container">
-    <div class="intro">
-        <div class="avatar">
-            <a href="/"><img src="/image/avatar.jpg"></a>
+    
+<div class="home-page site-frame">
+    <section class="home-hero">
+        <div>
+            <h1>写代码，也写生活<span class="accent">。</span></h1>
+            <p>我是 plusmultiply0，目前在读研。</p><p>从 2020 年起，我在这里记下做过的小项目、读过的书，还有每年年底想留住的片段。</p>
         </div>
-        <div class="nickname">plusmultiply0</div>
-        <div class="description"><p><i>I am exploring something now</i><br><br></p>
-</div>
-        <div class="links">
+        <svg class="home-desk" viewBox="0 0 365 228" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <pattern id="shade" patternUnits="userSpaceOnUse" width="4" height="3" patternTransform="rotate(-40)"><path d="M0 1H4" fill="none" stroke="currentColor" stroke-width=".7"/></pattern>
+ <pattern id="paper" patternUnits="userSpaceOnUse" width="23" height="5" patternTransform="rotate(7)"><path d="M0 1H16M10 3H23" fill="none" stroke="currentColor" stroke-width=".45"/></pattern>
+</defs>
+<g stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<circle cx="238" cy="85" r="66" fill="var(--halo)" stroke="none"/>
+<path d="M17 184h59m-45 5h44m-53 5h61m157-7h101m-45 4h29m-59 4h45m-213 12h98m16 1h36m-132 3h48" opacity=".6" stroke-width=".95"/>
+<path fill="url(#shade)" stroke="none" d="M23 179l142-18 172 17-140 29z"/>
+<path d="M258 159C273 136 275 98 324 70M272 133Q272 111 281 88M291 101Q301 95 326 99M276 126Q289 118 312 119"/>
+<g fill="var(--ink)" stroke-width=".8">
+<path d="M299 92q-3-15 12-35-1 22-12 35m13-11q5-16 27-19-9 15-27 19m-11 17q14-10 29 2-14 1-29-2m-23 24q5-13 27-20-9 16-27 20m8-3q16-7 30 6-16 1-30-6m-14 8q-10-17 3-34-1 20-3 34m3-19q-1-19 16-29-3 17-16 29"/>
+</g>
+<path fill="var(--sheet)" d="M71 153l108-19 116 13-2 30-103 26-120-16q-11-17 1-34z"/>
+<path fill="var(--ink)" d="M70 153l109-20 119 13-107 26z"/>
+<path fill="var(--wash)" d="M69 153l122 18q-7 18-1 32L69 187q-15-17 0-34Z"/>
+<path fill="url(#shade)" stroke="none" d="M65 156l10 3q-9 14-1 27l-8-1-5-19zM74 179l113 17 3 7-121-16z"/>
+<path d="M189 176l106-26m-106 49l105-24m-99 5l94-25m-85 27l59-15m-64 27l89-21m-101 14l70-17m-26 13l61-15m-214-12q-9 13-2 31m6-29q-8 13-1 30m95-18q-7 13-2 30m6-29q-7 13-2 30" stroke-width=".9"/>
+<path d="M116 171l32 5m-29 1l23 3" stroke-width="2"/>
+<path fill="var(--sheet)" d="M36 140l111-23 120 19q10 12 0 26l-108 23-123-22q4-13 0-23Z"/>
+<path fill="var(--sheet)" d="M34 139l100-22 133 19-109 23z"/>
+<path fill="url(#paper)" d="M37 143l118 19q5 9 2 20L36 162q3-8 1-19Z"/>
+<path fill="var(--warm)" d="M157 159l110-23q13 12 0 26l-110 23q7-14 0-26z"/>
+<path d="M163 178l99-20m-94 2l-3 17m8-18l-3 16" stroke="var(--sheet)" stroke-width=".95"/>
+<path fill="var(--warm)" d="M71 153l17 3q-10 6-8 20l-7-6-8 5q-1-16 6-22z"/>
+<path d="M48 148l16 3m25 6l64 11m-106-10l14 3m30 3l32 6" stroke-width=".85"/>
+<path fill="var(--sheet)" d="M53 111l124-22 116 14q-5 12 0 28l-122 28-119-19q-12-15 1-29Z"/>
+<path d="M52 110l124-23 118 15-124 29z" fill="var(--wash)"/>
+<path d="M53 111l117 20q-5 15 1 28L52 140q-12-15 1-29Z" fill="var(--ink)"/>
+<path d="M60 115q-8 12-1 23m6-22q-7 11-1 22m91-7q-4 11 0 21m5-21q-4 11 0 22m-85-24l63 10m-49-4l34 6" stroke="var(--sheet)" stroke-width="1.1"/>
+<path d="M170 134l122-28m-122 49l122-27m-116 9l56-13m-50 16l102-25m-83 25l85-21m-113 28l27-6m-13 6l92-22" stroke-width=".9"/>
+<path fill="url(#shade)" stroke="none" d="M176 90l90 13-76 19-111-12z"/>
+<path d="M200 52C175 39 145 46 143 65c-1 15 10 28 35 27l-1-9c-14 0-25-9-24-18 2-12 19-14 29-6z" fill="var(--sheet)"/>
+<path d="M163 49q2 45 13 56c8 12 57 10 63-2 7-14 7-34 8-54" fill="var(--sheet)"/>
+<path fill="url(#shade)" stroke="none" d="M164 51l14 5q0 40 17 57-19 0-23-16zM231 56q2 34-7 52l14-6q7-8 8-54z"/>
+<ellipse cx="205" cy="49" rx="42" ry="9.5" fill="var(--sheet)"/>
+<ellipse cx="205" cy="51.5" rx="36" ry="6.4" fill="var(--ink)" stroke="none"/>
+<path d="M175 51q10-4 24-4m3 0h6" stroke="var(--sheet)" stroke-width="1.2"/>
+<path d="M177 99q31 14 62-1m-60 5q21 12 57 0" stroke-width="1"/>
+<path d="M193 79h10m-5-5v10m9-8 7 7m-7 0 7-7m6 3a4 5 0 1 0 8 0 4 5 0 1 0-8 0Z" stroke="var(--warm)" stroke-width="2"/>
+<path d="M196 36c-15-13 11-15-3-30m16 29c-10-12 8-13 2-23m11 25q-4-8 3-14" opacity=".8" stroke-width="1.2"/>
+<path d="M65 58h9m-4.5-4.5v9m20-28h6m-3-3v6m-47 47h5m-2.5-2.5v5m236-53h8m-4-4v8" stroke="var(--warm)" stroke-width="1.8"/>
+</g></svg>
+
+    </section>
+    
+        <section aria-labelledby="featured-title">
+            <header class="chapter">
+                <h2 id="featured-title">从这三篇开始</h2>
+                <a href="/posts/">全部文章 <span aria-hidden="true">→</span></a>
+            </header>
+            <ol class="featured-list">
+                
+                    <li>
+                        <a href="/2020/07/19/pull-request-for-RSSHub/">
+                            <span class="feature-number" aria-hidden="true">01</span>
+                            <div>
+                                <h3>为 RSSHub 贡献 pr</h3>
+                                <p>想订阅学校图书馆的新闻，顺手给开源项目加了一条规则。</p>
+                            </div>
+                            <time datetime="2020-07-19">2020</time>
+                            <span class="feature-arrow" aria-hidden="true">→</span>
+                        </a>
+                    </li>
+                
+                    <li>
+                        <a href="/2023/12/29/reading-summary-of-2023/">
+                            <span class="feature-number" aria-hidden="true">02</span>
+                            <div>
+                                <h3>2023年阅读小结</h3>
+                                <p>原以为忙起来会少读点书，结果这一年读了 227 本。</p>
+                            </div>
+                            <time datetime="2023-12-29">2023</time>
+                            <span class="feature-arrow" aria-hidden="true">→</span>
+                        </a>
+                    </li>
+                
+                    <li>
+                        <a href="/2023/12/25/The-summary-and-reflection-of-university/">
+                            <span class="feature-number" aria-hidden="true">03</span>
+                            <div>
+                                <h3>大学生活总结</h3>
+                                <p>毕业半年后，重新想了想大学里做过的选择和留下的遗憾。</p>
+                            </div>
+                            <time datetime="2023-12-25">2023</time>
+                            <span class="feature-arrow" aria-hidden="true">→</span>
+                        </a>
+                    </li>
+                
+            </ol>
+        </section>
+    
+    <section aria-labelledby="recent-title">
+        <header class="chapter"><h2 id="recent-title">最近更新</h2></header>
+        <ul class="recent-list">
             
-                
-                    <a class="link-item" title="Blog" href="/archives">
-                        
-                        
-                            <i class="iconfont icon-blog"></i>
-                        
+                <li>
+                    <a href="/2025/12/29/reading-summary-of-2025/">
+                        <time datetime="2025-12-29">2025.12.29</time>
+                        <span>2025阅读小结</span>
                     </a>
-                
-                    <a class="link-item" title="Link" href="https://doc-site.works/" target="_blank" rel="noopener">
-                        
-                        
-                            <i class="iconfont icon-link"></i>
-                        
-                    </a>
-                
-                    <a class="link-item" title="Publish" href="https://juejin.cn/user/43636196915773/posts" target="_blank" rel="noopener">
-                        
-                        
-                            <i class="iconfont icon-publish"></i>
-                        
-                    </a>
-                
-                    <a class="link-item" title="Github" href="https://github.com/plusmultiply0" target="_blank" rel="noopener">
-                        
-                        
-                            <i class="iconfont icon-github"></i>
-                        
-                    </a>
-                
+                </li>
             
-        </div>
-    </div>
+                <li>
+                    <a href="/2025/12/28/summary-of-2025/">
+                        <time datetime="2025-12-28">2025.12.28</time>
+                        <span>2025年终小结</span>
+                    </a>
+                </li>
+            
+                <li>
+                    <a href="/2024/12/27/reading-summary-of-2024/">
+                        <time datetime="2024-12-27">2024.12.27</time>
+                        <span>2024年阅读小结</span>
+                    </a>
+                </li>
+            
+                <li>
+                    <a href="/2024/12/27/summary-of-2024/">
+                        <time datetime="2024-12-27">2024.12.27</time>
+                        <span>2024年终总结</span>
+                    </a>
+                </li>
+            
+                <li>
+                    <a href="/2024/02/22/use-vba-in-excel/">
+                        <time datetime="2024-02-22">2024.02.22</time>
+                        <span>使用vba小记</span>
+                    </a>
+                </li>
+            
+        </ul>
+    </section>
 </div>
 
 
-        </div>
-        <footer id="footer" class="footer">
-    <div class="copyright">
-        <span>© plusmultiply0 | Powered by <a href="https://hexo.io" target="_blank">Hexo</a> & <a href="https://github.com/Siricee/hexo-theme-Chic" target="_blank">Chic</a></span>
-    </div>
+
+        </main>
+        <footer id="footer" class="site-footer site-frame">
+    <span>© plusmultiply0 · Since 2020</span>
+    <nav aria-label="站外与订阅">
+        <a href="https://github.com/plusmultiply0" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://juejin.cn/user/43636196915773/posts" target="_blank" rel="noopener">掘金 ↗</a>
+        <a href="https://doc-site.works/" target="_blank" rel="noopener">doc-site.works ↗</a>
+        <a href="/atom.xml">订阅 RSS</a>
+    </nav>
 </footer>
 
     </div>
