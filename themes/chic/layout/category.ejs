@@ -28,7 +28,7 @@ how to add a category page:
         <div class="post-wrap categories">
             <h1 class="post-title">文章分类</h1>
             <div class="categories-card">
-                <% site.categories.forEach(category_item=>{ %>
+                <% site.categories.sort('name').forEach(category_item => { %>
                     <div class="card-item">
                         <div class="categories">
                             <a href="<%- url_for(category_item.path) %>">
@@ -39,13 +39,11 @@ how to add a category page:
                                     <%= category_item.name %>
                                 </h3>
                             </a>
-                            <% category_item.posts.forEach((post_item, index = 0)=>{ %>
-                                <% if(++index <= 5){ %>
-                                    <article class="archive-item">
-                                        <a class="archive-item-link"
-                                           href="<%- url_for(post_item.path) %>"><%= post_item.title %></a>
-                                    </article>
-                                <% } %>
+                            <% category_item.posts.sort('-date').limit(5).forEach(post_item => { %>
+                                <article class="archive-item">
+                                    <a class="archive-item-link"
+                                       href="<%- url_for(post_item.path) %>"><%= post_item.title %></a>
+                                </article>
                             <% }) %>
                             <% if(category_item.posts.length > 5){ %>
                                 <a class="more-post-link" href="<%- url_for(category_item.path) %>">查看全部 →</a>

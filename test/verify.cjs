@@ -134,7 +134,12 @@ function archive(base) {
 }
 assert.deepEqual(archive('/archives/'), index, 'Archive pagination differs from /posts/');
 for (const [route, paths] of taxonomies) {
-  assert.deepEqual(archive(route).sort(), paths.sort(), 'Incorrect classification ' + route);
+  assert.deepEqual(archive(route).sort(), [...paths].sort(), 'Incorrect classification ' + route);
+}
+for (const card of matchClass(page('/category/'), 'card-item')) {
+  const route = href(named(card.children, 'a')[0]);
+  const previews = matchClass(card.children, 'archive-item-link').map(href);
+  assert.deepEqual(previews, taxonomies.get(route).slice(0, 5), 'Wrong recent articles for ' + route);
 }
 for (const group of ['tag', 'category']) {
   const rooted = [...taxonomies.keys()].filter(url => url.startsWith('/' + (group === 'tag' ? 'tags' : 'categories') + '/'));
