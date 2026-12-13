@@ -1667,7 +1667,7 @@ button:focus-visible {
   overflow-x: auto;
 }
 .post-content figure.highlight .gutter {
-  color: $hight-gutter;
+  color: #869194;
 }
 .post-content figure.highlight pre {
   background: #f7f7f7;

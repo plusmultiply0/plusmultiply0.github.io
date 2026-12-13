@@ -49,7 +49,7 @@
     
 
 
-<meta name="generator" content="Hexo 4.2.1"></head>
+<meta name="generator" content="Hexo 8.1.2"></head>
 <body>
     <div class="wrapper">
         
@@ -142,28 +142,28 @@
         
             <details class="mobile-outline">
                 <summary>本文目录</summary>
-                <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#在-profile-显示编码时间统计"><span class="toc-number">1.</span> <span class="toc-text">在 profile 显示编码时间统计</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#加速-git-clone-下载"><span class="toc-number">2.</span> <span class="toc-text">加速 git clone 下载</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#修复一个-git-代理的问题（疑似）"><span class="toc-number">3.</span> <span class="toc-text">修复一个 git 代理的问题（疑似）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#临时修复-Error-Permission-denied-publickey"><span class="toc-number">4.</span> <span class="toc-text">临时修复 Error: Permission denied (publickey)</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#OpenSSL-SSL-read-Connection-was-reset-errno-10054"><span class="toc-number">5.</span> <span class="toc-text">OpenSSL SSL_read: Connection was reset, errno 10054</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#github-443-timed-out"><span class="toc-number">6.</span> <span class="toc-text">github 443 timed out</span></a></li></ol>
+                <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9C%A8-profile-%E6%98%BE%E7%A4%BA%E7%BC%96%E7%A0%81%E6%97%B6%E9%97%B4%E7%BB%9F%E8%AE%A1"><span class="toc-number">1.</span> <span class="toc-text">在 profile 显示编码时间统计</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8A%A0%E9%80%9F-git-clone-%E4%B8%8B%E8%BD%BD"><span class="toc-number">2.</span> <span class="toc-text">加速 git clone 下载</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BF%AE%E5%A4%8D%E4%B8%80%E4%B8%AA-git-%E4%BB%A3%E7%90%86%E7%9A%84%E9%97%AE%E9%A2%98%EF%BC%88%E7%96%91%E4%BC%BC%EF%BC%89"><span class="toc-number">3.</span> <span class="toc-text">修复一个 git 代理的问题（疑似）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%B4%E6%97%B6%E4%BF%AE%E5%A4%8D-Error-Permission-denied-publickey"><span class="toc-number">4.</span> <span class="toc-text">临时修复 Error: Permission denied (publickey)</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#OpenSSL-SSL-read-Connection-was-reset-errno-10054"><span class="toc-number">5.</span> <span class="toc-text">OpenSSL SSL_read: Connection was reset, errno 10054</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#github-443-timed-out"><span class="toc-number">6.</span> <span class="toc-text">github 443 timed out</span></a></li></ol>
             </details>
         
         <div class="post-content">
             <blockquote>
-<p>记录关于Github/Git上有趣、有帮助的小tips~~</p>
+<p>记录关于Github&#x2F;Git上有趣、有帮助的小tips~~</p>
 </blockquote>
 <h2 id="在-profile-显示编码时间统计"><a href="#在-profile-显示编码时间统计" class="headerlink" title="在 profile 显示编码时间统计"></a><a id="waka"></a>在 profile 显示编码时间统计</h2><p>实例图片如下：</p>
 <img src="/2020/06/24/notes-and-tips-about-Github/example.png" class="">
-<p>具体的操作步骤可以根据 <a href="https://github.com/matchai/waka-box" target="_blank" rel="noopener">这个项目</a> 的README操作，<br>在此补充一些细节：</p>
+<p>具体的操作步骤可以根据 <a target="_blank" rel="noopener" href="https://github.com/matchai/waka-box">这个项目</a> 的README操作，<br>在此补充一些细节：</p>
 <ol>
-<li><p>在 wakatime 是设置你想统计（编码）时间的编辑器/IDE等，具体可以跟着指示操作。</p>
+<li><p>在 wakatime 是设置你想统计（编码）时间的编辑器&#x2F;IDE等，具体可以跟着指示操作。</p>
 </li>
-<li><p>在设置 schedule.yml 时，除了按照README外，需要设置 uses: 你的Github username/waka-box@master</p>
+<li><p>在设置 schedule.yml 时，除了按照README外，需要设置 uses: 你的Github username&#x2F;waka-box@master</p>
 </li>
 <li><p>完成准备工作后，要让统计面板显示在 profile，只需在右上角的 Customize your pin 中选择显示即可。</p>
 </li>
 </ol>
 <h2 id="加速-git-clone-下载"><a href="#加速-git-clone-下载" class="headerlink" title="加速 git clone 下载"></a><a id="accelerateGit"></a>加速 git clone 下载</h2><p>出于一些原因，git clone 下载 Github 上大型项目的速度十分缓慢，解决方法可以是为 git 添加上全局代理。<br>代码示例如下，分别为 http 和 https 的链接地址加上代理</p>
-<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">git config --global http.proxy socks:&#x2F;&#x2F;127.0.0.1:1080 #代理本地监听协议，地址和端口</span><br><span class="line">git config --global https.proxy socks:&#x2F;&#x2F;127.0.0.1:1080</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">git config --global http.proxy socks://127.0.0.1:1080 #代理本地监听协议，地址和端口</span><br><span class="line">git config --global https.proxy socks://127.0.0.1:1080</span><br></pre></td></tr></table></figure>
 <p>取消代理设置</p>
-<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">git config --global --unset https.proxy #global</span><br><span class="line">git config --unset https.proxy          #once</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">git config --global --unset https.proxy #global</span><br><span class="line">git config --unset https.proxy          #once</span><br></pre></td></tr></table></figure>
 <p>参考图片，设置代理前</p>
 <img src="/2020/06/24/notes-and-tips-about-Github/before.png" class="">
 <p>设置代理后</p>
@@ -171,21 +171,21 @@
 
 <p>参考链接：</p>
 <ul>
-<li><a href="https://www.zhihu.com/question/27159393" target="_blank" rel="noopener">加速 git clone</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.zhihu.com/question/27159393">加速 git clone</a></li>
 </ul>
 <h2 id="修复一个-git-代理的问题（疑似）"><a href="#修复一个-git-代理的问题（疑似）" class="headerlink" title="修复一个 git 代理的问题（疑似）"></a>修复一个 git 代理的问题（疑似）</h2><p>最近在将本地新建的仓库推送到远程时，遇到如下的问题，输入了正确的用户名和密码却认证失败：</p>
 <blockquote>
 <p>Fatal: AggregateException encountered.<br>remote: Invalid username or password.<br>fatal: Authentication failed for ‘xxx’</p>
 </blockquote>
-<p>经过一番<a href="https://github.com/Microsoft/Git-Credential-Manager-for-Windows/issues/57" target="_blank" rel="noopener">搜索</a>，使用如下命令，可以在<code>.git\credential.log</code>中查看日志寻求原因</p>
-<figure class="highlight routeros"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">git<span class="built_in"> config </span>credential.writelog <span class="literal">true</span></span><br></pre></td></tr></table></figure>
+<p>经过一番<a target="_blank" rel="noopener" href="https://github.com/Microsoft/Git-Credential-Manager-for-Windows/issues/57">搜索</a>，使用如下命令，可以在<code>.git\credential.log</code>中查看日志寻求原因</p>
+<figure class="highlight arduino"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">git config credential.writelog <span class="literal">true</span></span><br></pre></td></tr></table></figure>
 <p>查看日志后发现，可能是如下问题</p>
-<figure class="highlight stylus"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">---&gt; (内部异常 #<span class="number">0</span>) System<span class="selector-class">.Net</span><span class="selector-class">.Http</span><span class="selector-class">.HttpRequestException</span>: 发送请求时出错。 ---&gt; System<span class="selector-class">.Net</span><span class="selector-class">.WebException</span>: 请求被中止: 未能创建 SSL/TLS 安全通道。</span><br></pre></td></tr></table></figure>
-<p>问题类似<a href="https://github.com/microsoft/Git-Credential-Manager-for-Windows/issues/613#issuecomment-383428591" target="_blank" rel="noopener">这里</a>，可能是 TLS 1.2 的问题，有可能是<a href="https://github.com/microsoft/Git-Credential-Manager-for-Windows/issues/613#issuecomment-383433233" target="_blank" rel="noopener">GCM的版本过老</a>所致（不过，19年才装的，感觉不像是）或者是 <a href="https://github.com/microsoft/Git-Credential-Manager-for-Windows/issues/613#issuecomment-411549266" target="_blank" rel="noopener">proxy 不支持TLS 1.2</a>（有一定可能）</p>
+<figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">---&gt; (内部异常 #<span class="number">0</span>) <span class="title class_">System</span>.<span class="title class_">Net</span>.<span class="title class_">Http</span>.<span class="title class_">HttpRequestException</span>: 发送请求时出错。 ---&gt; <span class="title class_">System</span>.<span class="title class_">Net</span>.<span class="title class_">WebException</span>: 请求被中止: 未能创建 SSL/TLS 安全通道。</span><br></pre></td></tr></table></figure>
+<p>问题类似<a target="_blank" rel="noopener" href="https://github.com/microsoft/Git-Credential-Manager-for-Windows/issues/613#issuecomment-383428591">这里</a>，可能是 TLS 1.2 的问题，有可能是<a target="_blank" rel="noopener" href="https://github.com/microsoft/Git-Credential-Manager-for-Windows/issues/613#issuecomment-383433233">GCM的版本过老</a>所致（不过，19年才装的，感觉不像是）或者是 <a target="_blank" rel="noopener" href="https://github.com/microsoft/Git-Credential-Manager-for-Windows/issues/613#issuecomment-411549266">proxy 不支持TLS 1.2</a>（有一定可能）</p>
 <p>后面重装了Git，重新<code>git push</code>出现了如下的问题</p>
-<figure class="highlight groovy"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="string">remote:</span> Invalid username or password.</span><br><span class="line"><span class="string">fatal:</span> Authentication failed <span class="keyword">for</span> <span class="string">'xxx'</span></span><br></pre></td></tr></table></figure>
-<p>看来问题是没有解决。<br>思考最近做过的事情，设置了2FA；切换了代理客户端 V2rayN 至 clash，重设了git 的 http/https 代理。遂尝试取消代理（结合上文）。</p>
-<figure class="highlight routeros"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">git<span class="built_in"> config </span>--global --unset http.proxy</span><br><span class="line">git<span class="built_in"> config </span>--global --unset https.proxy</span><br></pre></td></tr></table></figure>
+<figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">remote: <span class="title class_">Invalid</span> username or password.</span><br><span class="line">fatal: <span class="title class_">Authentication</span> failed <span class="keyword">for</span> <span class="string">&#x27;xxx&#x27;</span></span><br></pre></td></tr></table></figure>
+<p>看来问题是没有解决。<br>思考最近做过的事情，设置了2FA；切换了代理客户端 V2rayN 至 clash，重设了git 的 http&#x2F;https 代理。遂尝试取消代理（结合上文）。</p>
+<figure class="highlight stylus"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">git config <span class="attr">--global</span> <span class="attr">--unset</span> http<span class="selector-class">.proxy</span></span><br><span class="line">git config <span class="attr">--global</span> <span class="attr">--unset</span> https.proxy</span><br></pre></td></tr></table></figure>
 <p>再次 <code>git push</code> 远程分支，成功无报错。</p>
 <p><strong>思考</strong>：问题虽然暂时解决了，但是还是避免不了使用代理。有可能是clash客户端配置的问题或者其他原因（2FA），仍待进一步解决。</p>
 <blockquote>
@@ -193,19 +193,19 @@
 </blockquote>
 <h2 id="临时修复-Error-Permission-denied-publickey"><a href="#临时修复-Error-Permission-denied-publickey" class="headerlink" title="临时修复 Error: Permission denied (publickey)"></a>临时修复 Error: Permission denied (publickey)</h2><p>最近，将博客内容推送到远程时，出现了点问题，如下：</p>
 <blockquote>
-<p><a href="mailto:git@github.com">git@github.com</a>: Permission denied (publickey).<br>fatal: Could not read from remote repository.</p>
+<p><a href="mailto:&#103;&#105;&#x74;&#x40;&#x67;&#105;&#x74;&#104;&#x75;&#98;&#46;&#x63;&#x6f;&#x6d;">git@github.com</a>: Permission denied (publickey).<br>fatal: Could not read from remote repository.</p>
 </blockquote>
-<p>具体是参照<a href="https://docs.github.com/en/github/authenticating-to-github/error-permission-denied-publickey#make-sure-you-have-a-key-that-is-being-used" target="_blank" rel="noopener">Github官网文档</a>，</p>
+<p>具体是参照<a target="_blank" rel="noopener" href="https://docs.github.com/en/github/authenticating-to-github/error-permission-denied-publickey#make-sure-you-have-a-key-that-is-being-used">Github官网文档</a>，</p>
 <ul>
-<li>本地重新生成一个新的SSH key，然后添加到ssh 代理——<a href="https://docs.github.com/en/github/authenticating-to-github/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent" target="_blank" rel="noopener">官网文档</a></li>
-<li>将生成的SSH key添加到Github账号——<a href="https://docs.github.com/en/github/authenticating-to-github/adding-a-new-ssh-key-to-your-github-account" target="_blank" rel="noopener">文档</a></li>
+<li>本地重新生成一个新的SSH key，然后添加到ssh 代理——<a target="_blank" rel="noopener" href="https://docs.github.com/en/github/authenticating-to-github/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent">官网文档</a></li>
+<li>将生成的SSH key添加到Github账号——<a target="_blank" rel="noopener" href="https://docs.github.com/en/github/authenticating-to-github/adding-a-new-ssh-key-to-your-github-account">文档</a></li>
 </ul>
 <p>根据上述操作后，基本可以解决问题，<br>但是为要求为生成的ssh key每次输入passphase，这个暂时没有好的解决办法。</p>
 <h2 id="OpenSSL-SSL-read-Connection-was-reset-errno-10054"><a href="#OpenSSL-SSL-read-Connection-was-reset-errno-10054" class="headerlink" title="OpenSSL SSL_read: Connection was reset, errno 10054"></a>OpenSSL SSL_read: Connection was reset, errno 10054</h2><p>最近使用git push时遇到的问题，解决方法如下，输入如下命令</p>
-<figure class="highlight routeros"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">git<span class="built_in"> config </span>--global http.sslVerify <span class="string">"false"</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight stylus"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">git config <span class="attr">--global</span> http<span class="selector-class">.sslVerify</span> <span class="string">&quot;false&quot;</span></span><br></pre></td></tr></table></figure>
 
 <h2 id="github-443-timed-out"><a href="#github-443-timed-out" class="headerlink" title="github 443 timed out"></a>github 443 timed out</h2><p>也是git push时遇到的问题，解决方法就是重设代理，可以先用第一个命令获得代理，再用后两个命令重新设置一次就可以。</p>
-<figure class="highlight verilog"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">git <span class="keyword">config</span> --<span class="keyword">global</span> --get http<span class="variable">.proxy</span></span><br><span class="line"></span><br><span class="line">git <span class="keyword">config</span> --<span class="keyword">global</span> http<span class="variable">.proxy</span> socks:<span class="comment">//127.0.0.1:10808</span></span><br><span class="line"></span><br><span class="line">git <span class="keyword">config</span> --<span class="keyword">global</span> https<span class="variable">.proxy</span> socks:<span class="comment">//127.0.0.1:10808</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight stylus"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">git config <span class="attr">--global</span> <span class="attr">--get</span> http<span class="selector-class">.proxy</span></span><br><span class="line"></span><br><span class="line">git config <span class="attr">--global</span> http<span class="selector-class">.proxy</span> socks:<span class="comment">//127.0.0.1:10808</span></span><br><span class="line"></span><br><span class="line">git config <span class="attr">--global</span> https<span class="selector-class">.proxy</span> socks:<span class="comment">//127.0.0.1:10808</span></span><br></pre></td></tr></table></figure>
         </div>
 
         
@@ -217,7 +217,7 @@
                     <p class="copyright-item">原文　<a href="https://plusmultiply0.github.io/2020/06/24/notes-and-tips-about-Github/">https://plusmultiply0.github.io/2020/06/24/notes-and-tips-about-Github/</a></p>
                 
                 
-                    <p class="copyright-item">许可　Copyright (c) 2021 <a href="http://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC-BY-NC-4.0</a> LICENSE</p>
+                    <p class="copyright-item">许可　Copyright (c) 2021 <a target="_blank" rel="noopener" href="http://creativecommons.org/licenses/by-nc/4.0/">CC-BY-NC-4.0</a> LICENSE</p>
                 
                 
             </section>
@@ -257,9 +257,9 @@
         <footer id="footer" class="site-footer site-frame">
     <span>© plusmultiply0 · Since 2020</span>
     <nav aria-label="站外与订阅">
-        <a href="https://github.com/plusmultiply0" target="_blank" rel="noopener">GitHub ↗</a>
-        <a href="https://juejin.cn/user/43636196915773/posts" target="_blank" rel="noopener">掘金 ↗</a>
-        <a href="https://doc-site.works/" target="_blank" rel="noopener">doc-site.works ↗</a>
+        <a target="_blank" rel="noopener" href="https://github.com/plusmultiply0">GitHub ↗</a>
+        <a target="_blank" rel="noopener" href="https://juejin.cn/user/43636196915773/posts">掘金 ↗</a>
+        <a target="_blank" rel="noopener" href="https://doc-site.works/">doc-site.works ↗</a>
         <a href="/atom.xml">订阅 RSS</a>
     </nav>
 </footer>
