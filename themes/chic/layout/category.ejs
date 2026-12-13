@@ -26,29 +26,29 @@ how to add a category page:
 
     <div class="container">
         <div class="post-wrap categories">
-            <h2 class="post-title">-&nbsp;Categories&nbsp;-</h2>
+            <h1 class="post-title">文章分类</h1>
             <div class="categories-card">
                 <% site.categories.forEach(category_item=>{ %>
-                    <%# console.log("hehe") %>
                     <div class="card-item">
                         <div class="categories">
                             <a href="<%- url_for(category_item.path) %>">
                                 <h3>
-                                    <i class="iconfont icon-category" style="padding-right:3px"></i>
-                                    <%- category_item.name %>
+                                    <svg width="19" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M1 2h6l2 2h10v10H1z"/>
+                                    </svg>
+                                    <%= category_item.name %>
                                 </h3>
                             </a>
                             <% category_item.posts.forEach((post_item, index = 0)=>{ %>
-                                <%# console.log(index) %>
                                 <% if(++index <= 5){ %>
                                     <article class="archive-item">
                                         <a class="archive-item-link"
-                                           href="<%- url_for(post_item.path) %>"><%- post_item.title %></a>
+                                           href="<%- url_for(post_item.path) %>"><%= post_item.title %></a>
                                     </article>
                                 <% } %>
                             <% }) %>
                             <% if(category_item.posts.length > 5){ %>
-                                <a class="more-post-link" href="<%- url_for(category_item.path) %>">More >></a>
+                                <a class="more-post-link" href="<%- url_for(category_item.path) %>">查看全部 →</a>
                             <% } %>
                         </div>
                     </div>

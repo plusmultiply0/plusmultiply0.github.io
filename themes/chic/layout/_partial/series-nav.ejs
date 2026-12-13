@@ -1,0 +1,16 @@
+<% const { links, indexes } = site.series.navigation(page.slug); %>
+<nav class="series-nav" aria-label="继续阅读">
+    <div class="series-nav-heading">
+        <% if (links.length) { %><h2>接着读</h2><% } %>
+        <% indexes.forEach(index => { %>
+            <a href="<%= url_for(index.path) %>"><%= index.label %> <span aria-hidden="true">→</span></a>
+        <% }) %>
+    </div>
+    <% links.forEach(({ label, post }) => { %>
+        <a class="series-nav-link" href="<%= url_for(post.path) %>">
+            <small><%= label %></small>
+            <span><%= post.title %></span>
+            <span class="entry-arrow" aria-hidden="true">→</span>
+        </a>
+    <% }) %>
+</nav>

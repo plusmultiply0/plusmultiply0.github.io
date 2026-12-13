@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="<%= config.language %>">
 <head>
-    <%- partial('_partial/head',{cache: true}) %>
+    <%- partial('_partial/head') %>
 </head>
 <body>
     <div class="wrapper">
-        <%- partial('_partial/header',{cache: true}) %>
-        <div class="main">
+        <%- partial('_partial/header') %>
+        <main class="main" id="main">
             <%- body %>
-        </div>
-        <%- partial('_partial/footer',{cache: true}) %>
+        </main>
+        <%- partial('_partial/footer') %>
     </div>
 </body>
 </html>

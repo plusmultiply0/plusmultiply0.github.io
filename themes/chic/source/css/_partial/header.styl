@@ -1,21 +1,88 @@
-.header-logo a
+.skip-link
+  position absolute
+  left 1rem
+  top 1rem
+  z-index 2
+  padding 0.5em 1em
+  background var(--sheet)
+  &:not(:focus)
+    transform translateY(-200%)
+
+.site-header
+  display flex
+  align-items center
+  padding 22px 0 19px
+  border-bottom 1px solid var(--line)
+
+  .brand
+    display inline-flex
+    align-items center
+    gap 11px
+    margin-right auto
+    font 600 24px/1 Georgia, serif
+    letter-spacing -0.9px
+    img
+      border-radius 50%
+      object-fit cover
+
+  nav
+    display flex
+    gap 30px
+    font-size 15px
+    a
+      position relative
+      line-height 42px
+    a[aria-current]
+      color var(--warm)
+      font-weight 600
+      &::after
+        content ''
+        height 2px
+        position absolute
+        left 5px
+        right 5px
+        bottom 0
+        background var(--warm)
+
+#theme-toggle
+  width 44px
+  height 44px
+  margin 0 -8px 0 22px
   padding 0
-
-.navbar .menu a
-  padding 0 8px
-
-
-.navbar .menu .active
-  font-weight 900
-  color $light-navbar-active-color
+  border none
+  background none
+  color inherit
+  cursor pointer
+  svg
+    display block
+    margin auto
+  &:hover
+    color var(--warm)
+  .sun
+    display none
   .dark-theme &
-    color $dark-navbar-active-color
+    .moon
+      display none
+    .sun
+      display inline
 
-
-.navbar-header a:hover, .navbar .menu a:hover
-  background-color transparent
-
-header label
-  margin-left 15px
-  position relative
-  -webkit-transform translateY(.1em) translateX(.5em)
+@media (max-width: 760px)
+  .site-header
+    padding 14px 0 11px
+    flex-wrap wrap
+    row-gap 8px
+    .brand
+      font-size 22px
+      img
+        width 34px
+        height 34px
+    nav
+      order 1
+      width 100%
+      gap 0
+      justify-content space-between
+      a
+        padding 0 4px
+        line-height 44px
+  #theme-toggle
+    margin-left 0

@@ -1,23 +1,51 @@
-<div class="container">
-    <div class="intro">
-        <div class="avatar">
-            <a href="<%- url_for(theme.nav.Posts) %>"><img src="<%- url_for(theme.avatar) %>"></a>
+<%
+    const home = site.data.home;
+    const articles = site.posts.sort('-date').toArray();
+    const bySlug = new Map(articles.map(post => [post.slug, post]));
+    const featured = home.featured.filter(entry => bySlug.has(entry.slug));
+%>
+<div class="home-page site-frame">
+    <section class="home-hero">
+        <div>
+            <h1><%= home.headline %><span class="accent">。</span></h1>
+            <% home.intro.forEach(line => { %><p><%= line %></p><% }) %>
         </div>
-        <div class="nickname"><%- theme.nickname %></div>
-        <div class="description"><%- markdown(theme.description) %></div>
-        <div class="links">
-            <% if (theme.links !== undefined) { %>
-                <% for (var key in theme.links){ %>
-                    <a class="link-item" title="<%- key %>" href="<%= theme.links[key] %>">
-                        <% if(theme.links_text_enable) { %>
-                            <%= key %>
-                        <%}%>
-                        <%if(theme.links_icon_enable){ %>
-                            <i class="iconfont icon-<%- key.toLowerCase() %>"></i>
-                        <%}%>
+        <%- partial('_partial/desk') %>
+    </section>
+    <% if (featured.length) { %>
+        <section aria-labelledby="featured-title">
+            <header class="chapter">
+                <h2 id="featured-title"><%= featured.length === 3 ? '从这三篇开始' : '精选文章' %></h2>
+                <a href="<%= url_for('/posts/') %>">全部文章 <span aria-hidden="true">→</span></a>
+            </header>
+            <ol class="featured-list">
+                <% featured.forEach((entry, i) => { const post = bySlug.get(entry.slug); %>
+                    <li>
+                        <a href="<%= url_for(post.path) %>">
+                            <span class="feature-number" aria-hidden="true"><%= String(i + 1).padStart(2, '0') %></span>
+                            <div>
+                                <h3><%= post.title %></h3>
+                                <p><%= entry.summary %></p>
+                            </div>
+                            <time datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%= date(post.date, 'YYYY') %></time>
+                            <span class="feature-arrow" aria-hidden="true">→</span>
+                        </a>
+                    </li>
+                <% }); %>
+            </ol>
+        </section>
+    <% } %>
+    <section aria-labelledby="recent-title">
+        <header class="chapter"><h2 id="recent-title">最近更新</h2></header>
+        <ul class="recent-list">
+            <% articles.slice(0, 5).forEach(post => { %>
+                <li>
+                    <a href="<%= url_for(post.path) %>">
+                        <time datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%= date(post.date, 'YYYY.MM.DD') %></time>
+                        <span><%= post.title %></span>
                     </a>
-                <% } %>
-            <% } %>
-        </div>
-    </div>
+                </li>
+            <% }); %>
+        </ul>
+    </section>
 </div>

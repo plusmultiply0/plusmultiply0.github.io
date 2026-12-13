@@ -1,0 +1,37 @@
+<%
+    const { archive, topics } = site.series;
+    const total = site.posts.length;
+    const years = Array.from(archive.keys());
+%>
+<div class="series-page site-frame">
+    <header class="series-title index-title">
+        <h1><%= page.title %><span class="accent">。</span></h1>
+        <p class="index-count" role="status" aria-live="polite" aria-atomic="true">
+            <% if (years.length > 1) { %><%= years[years.length - 1] %> — <%= years[0] %> · <% } %>共 <%= total %> 篇
+        </p>
+        <nav class="index-links" aria-label="其他浏览方式">
+            <a href="<%= url_for('/archives/') %>">归档</a>
+            <a href="<%= url_for('/category/') %>">分类</a>
+            <a href="<%= url_for('/tag/') %>">标签</a>
+        </nav>
+    </header>
+    <div class="topic-filters" role="group" aria-label="按主题筛选" hidden>
+        <button type="button" id="all" data-filter="all" aria-pressed="true">全部</button>
+        <% topics.forEach(topic => { %>
+            <button type="button" id="<%= topic.id %>" data-filter="<%= topic.id %>" aria-pressed="false"><%= topic.label %></button>
+        <% }) %>
+    </div>
+    <% archive.forEach((entries, year) => { %>
+        <section class="post-index-year">
+            <h2><%= year %></h2>
+            <% entries.forEach(({ post, topics }) => { %>
+                <a class="post-index-row" data-topics="<%= topics.map(topic => topic.id).join(' ') %>" href="<%= url_for(post.path) %>">
+                    <time datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><%= date(post.date, 'MM.DD') %></time>
+                    <span><%= post.title %></span>
+                    <small><%= topics.map(topic => topic.label).join(' · ') %></small>
+                </a>
+            <% }) %>
+        </section>
+    <% }) %>
+</div>
+<script defer src="<%= url_for('/js/filters.js') %>"></script>

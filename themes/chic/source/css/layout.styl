@@ -1,34 +1,52 @@
-.wrapper 
+body
+  --sheet: $light-background-color
+  --ink: $light-font-color
+  --warm: $light-global-link-hover-color
+  --soft: $light-font-secondary-color
+  --line: $light-border-color
+  --wash: #d9e2df
+  --halo: #efd0b3
+
+body.dark-theme
+  color-scheme dark
+  --sheet: $dark-background-color
+  --ink: $dark-font-color
+  --warm: $dark-global-link-hover-color
+  --soft: $dark-font-secondary-color
+  --line: $dark-border-color
+  --wash: #344b57
+  --halo: #5b4337
+
+.wrapper
   display flex
   flex-direction column
   min-height 100vh
-  width 100%
-  
-.navbar 
-  height 4rem
-  line-height 4rem
-  width 100%
-  .container 
-    width auto
-    max-width 1200px
-    text-align center
-    margin 0 auto
-    display flex
-    justify-content space-between
-  
 
-.main 
-  flex-grow 1
-  flex-shrink 0
-  flex-basis auto
+.main
+  flex 1 0 auto
 
 .container
-  padding-left 1em
-  padding-right 1em
+  padding 0 1em
 
-.footer
-  height 4rem
-  width 100%
-  text-align center
-  line-height 4rem
-  padding-top 2em
+.site-frame
+  width 91%
+  max-width 960px
+  margin 0 auto
+  font-family $ui-font
+  line-height 1.8
+  box-sizing border-box
+
+.accent
+  color var(--warm)
+
+a:focus-visible, button:focus-visible
+  outline 2px solid var(--warm)
+  outline-offset 3px
+
+@media (max-width: 540px)
+  .site-frame
+    width calc(100% - 40px)
+
+@media (prefers-reduced-motion: reduce)
+  body, body.dark-theme, body a, body a:hover, body.dark-theme a
+    transition none

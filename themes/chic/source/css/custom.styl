@@ -1,4 +1,88 @@
-// ==============================
-// Custom style
-// ==============================
-//  Also You can override the variables in variable.styl to customize the style
+// Keep the old post and archive templates readable inside the new frame.
+.about-page
+  margin 48px auto 0
+  width 91%
+  max-width 690px
+  font 17px/2 $ui-font
+  h1, h2
+    font-family $title-font
+    line-height 1.45
+  h1
+    margin 0 0 24px
+    font-size 38px
+  .post-content
+    padding 0
+    text-align left
+    h2
+      font-size 23px
+      margin 1.45em 0 .65em
+      padding 0
+      &::before
+        content none
+    p
+      margin .85em 0
+    a:not(.headerlink)
+      text-decoration underline
+      text-underline-offset 4px
+
+.post-content p, .post-copyright a
+  overflow-wrap anywhere
+
+.post-wrap .archive-item-link
+  max-width 100%
+  white-space normal
+  overflow-wrap anywhere
+
+.archive .archive-item
+  margin 0
+  padding 11px 0
+  border-bottom 1px solid var(--line)
+  display flex
+  align-items baseline
+  justify-content space-between
+  gap 16px
+  .archive-item-date
+    flex none
+    color var(--soft)
+    font 15px Georgia, serif
+
+.archive, .categories, .tags
+  font-family $ui-font
+  font-size 16px
+  .post-title, h3
+    font-family $title-font
+
+.categories .post-title, .tags .post-title
+  overflow-wrap anywhere
+  font-size clamp(24px, 4.2vw, 32px)
+  margin 0
+
+.categories h3 svg
+  color var(--warm)
+  margin-right .2em
+  vertical-align -.05em
+
+.archive h3
+  font-size 23px
+  line-height 1.4
+  margin 1em 0 .25em
+  color var(--warm)
+  &:first-child
+    margin-top .5em
+
+.archive .pagination a
+  color var(--soft)
+
+@media (max-width: 780px)
+  .main > .archive
+    width calc(100% - 40px)
+  .about-page
+    width calc(100% - 40px)
+    margin-top 32px
+    font-size 16px
+    h1
+      font-size 32px
+    .post-content h2
+      font-size 21px
+  .archive .archive-item-date
+    display none

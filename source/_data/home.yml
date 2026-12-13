@@ -1,0 +1,12 @@
+# 用原文 slug 选文。标题和链接由 Hexo 生成，导语仅在首页显示。
+headline: 写代码，也写生活
+intro:
+  - 我是 plusmultiply0，目前在读研。
+  - 从 2020 年起，我在这里记下做过的小项目、读过的书，还有每年年底想留住的片段。
+featured:
+  - slug: pull-request-for-RSSHub
+    summary: 想订阅学校图书馆的新闻，顺手给开源项目加了一条规则。
+  - slug: reading-summary-of-2023
+    summary: 原以为忙起来会少读点书，结果这一年读了 227 本。
+  - slug: The-summary-and-reflection-of-university
+    summary: 毕业半年后，重新想了想大学里做过的选择和留下的遗憾。

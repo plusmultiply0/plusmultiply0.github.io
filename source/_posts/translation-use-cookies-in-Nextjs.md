@@ -91,7 +91,7 @@ export default function MyApp({ pageProps }) {
 }
 ```
 
-## [](#setting-up-the-function-to-parse-the-cookie)设置解析 cookie 的函数
+## <span id="setting-up-the-function-to-parse-the-cookie"></span>设置解析 cookie 的函数
 
 接下来，我们需要设置一个函数用来检查 cookie 是否存在于服务器上，（存在的话）解析 cookie 并将其作为返回值。新建一个名为 **helpers** 的文件夹，并在里面添加一个 **index.js** 文件。
 

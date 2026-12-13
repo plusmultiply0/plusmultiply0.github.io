@@ -1,0 +1,22 @@
+<div class="series-page site-frame">
+    <header class="series-title">
+        <h1><%= page.title %><span class="accent">。</span></h1>
+        <%- page.content %>
+    </header>
+    <section class="series-entries" aria-labelledby="years-title">
+        <header class="chapter">
+            <h2 id="years-title">年终小结</h2>
+            <a href="<%= url_for('/reading/') %>">阅读记录 <span aria-hidden="true">→</span></a>
+        </header>
+        <% site.series.years.forEach(row => { %>
+            <a class="year-entry" href="<%= url_for(row.diary.path) %>">
+                <strong class="entry-year"><%= row.year %></strong>
+                <div>
+                    <h3><%= row.title %></h3>
+                    <p class="entry-note"><%= row.summary %></p>
+                </div>
+                <span class="entry-arrow" aria-hidden="true">→</span>
+            </a>
+        <% }) %>
+    </section>
+</div>

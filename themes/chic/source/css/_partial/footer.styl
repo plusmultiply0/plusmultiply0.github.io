@@ -1,2 +1,31 @@
-.copyright
+.site-footer
+  margin-top 64px
+  padding 22px 0 30px
+  border-top 1px solid var(--line)
+  display flex
+  justify-content space-between
+  align-items center
+  flex-wrap wrap
+  gap 8px 16px
+  color var(--soft)
   font-size 14px
+  span
+    font-family Georgia, serif
+  nav
+    display flex
+    gap 0 20px
+    flex-wrap wrap
+    a
+      color var(--soft)
+      padding 7px 0
+      &:hover
+        color var(--warm)
+
+@media (max-width: 650px)
+  .site-footer
+    margin-top 44px
+    flex-direction column-reverse
+    align-items flex-start
+    nav
+      gap 0 16px
+      font-size 13px

@@ -1,30 +1,74 @@
-// post structure
 .post-wrap
   p
     font-size 1em
-    margin 1em 0 1em 0
-  .post-header h1
-    margin 0 !important
-
+    margin 1em 0
   .post-title
     font-size 2em
-    line-height 1.5em
+    line-height 1.5
 
+.post-article.post-wrap
+  max-width 710px
+  padding-top 48px
+  font 17px/1.85 $ui-font
+  overflow-wrap anywhere
+  .post-title
+    font-family $title-font
+    margin 0
+    line-height 1.42
   .post-meta
-    color rgba(85, 85, 85, 0.52941) !important
-    .dark-theme &
-      color $dark-font-secondary-color !important
-
+    margin-top .65em
+    display flex
+    gap 1.4em
+    color var(--soft)
+    font-size 15px
     a
-      color $light-post-link-color
-      .dark-theme &
-        color $dark-post-link-color
-
+      color inherit
       &:hover
-        color $light-post-link-hover-color
-        .dark-theme &
-          color $dark-post-link-hover-color
-        
-      
-    
-  
+        color var(--warm)
+  .post-content
+    padding-top .8em
+    text-align left
+    h1, h2, h3
+      font-family $title-font
+      line-height 1.5
+    pre
+      overflow-wrap normal
+    > pre
+      overflow-x auto
+    :not(pre) > code
+      overflow-wrap anywhere
+  .post-copyright
+    margin-top 3em
+    padding .75em 0
+    color var(--soft)
+    font-size 14px
+
+.mobile-outline
+  border-bottom 1px solid var(--line)
+  margin-top 1.25em
+  font-size 15px
+  summary
+    font-weight 600
+    padding .6em 0
+    cursor pointer
+    color var(--warm)
+  ol
+    padding-left 1em
+    list-style none
+    margin 0
+  > ol
+    padding 0 0 .75em
+  a
+    display inline-block
+    padding .15em 0
+
+@media (min-width: 1280px)
+  .post-toc:not([hidden]) ~ .post-article .mobile-outline
+    display none
+
+@media (max-width: 780px)
+  .post-article.post-wrap
+    font-size 16px
+    padding-top 32px
+    .post-title
+      font-size 1.75em

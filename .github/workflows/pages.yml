@@ -2,35 +2,45 @@ name: Pages
 
 on:
   push:
-    branches:
-      - hexo  # default branch
+    branches: [hexo]
+
+concurrency:
+  group: blog-pages
+  cancel-in-progress: false
+
+permissions:
+  contents: write
 
 jobs:
   pages:
     runs-on: ubuntu-latest
+    env:
+      TZ: Asia/Shanghai
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          # If your repository depends on submodule, please see: https://github.com/actions/checkout
-          submodules: recursive
-      - name: Use Node.js 18.x
-        uses: actions/setup-node@v3
+          persist-credentials: false
+      - uses: actions/setup-node@v7
         with:
-          node-version: 'v18.12.1'
-      - name: Cache NPM dependencies
-        uses: actions/cache@v3
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      # public/ still contains tracked files from the old site.
+      - run: npm run clean
+      - run: npm run build -- --bail
+      - name: Check articles, links, feed and a new post in memory
+        run: npm test
+      - name: Save the verified site for this source revision
+        uses: actions/upload-artifact@v7
         with:
-          path: node_modules
-          key: ${{ runner.OS }}-npm-cache
-          restore-keys: |
-            ${{ runner.OS }}-npm-cache
-      - name: Install Dependencies
-        run: npm install
-      - name: Build
-        run: npm run build
-      - name: Deploy
-        uses: peaceiris/actions-gh-pages@v3
+          name: site-${{ github.sha }}-${{ github.run_attempt }}
+          path: public/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Deploy verified site
+        uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
           publish_dir: ./public
+          keep_files: false

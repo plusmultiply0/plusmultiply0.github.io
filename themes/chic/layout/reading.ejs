@@ -1,0 +1,30 @@
+<%
+    const { reading } = site.series;
+    const total = reading.reduce((sum, row) => sum + row.books, 0);
+    const max = Math.max(1, ...reading.map(row => row.books));
+%>
+<div class="series-page site-frame">
+    <header class="series-title">
+        <h1><%= page.title %><span class="accent">。</span></h1>
+        <%- page.content %>
+    </header>
+    <section class="series-entries" aria-labelledby="reading-title">
+        <header class="chapter">
+            <h2 id="reading-title">历年书单</h2>
+            <span class="book-total"><%= reading.length %> 年共 <strong><%= total %></strong> 本</span>
+        </header>
+        <% reading.forEach(row => { %>
+            <a class="reading-entry" href="<%= url_for(row.reading.path) %><%= row.anchor ? '#' + row.anchor : '' %>">
+                <strong class="entry-year"><%= row.year %></strong>
+                <span class="bar-track" aria-hidden="true">
+                    <span style="width: <%= (row.books / max * 100).toFixed(2) %>%"></span>
+                </span>
+                <span class="book-count"><strong><%= row.books %></strong> 本</span>
+                <span class="entry-note"><%= row.note %></span>
+                <span class="entry-arrow" aria-hidden="true">→</span>
+            </a>
+        <% }) %>
+        <p class="series-note">按各年原文记载的总数相加，含听书，跨年未去重。2022 年原文记为 166 本，分项合计 165 本。</p>
+    </section>
+    <a class="companion" href="<%= url_for('/years/') %>">读读这些年的年终小结 <span aria-hidden="true">→</span></a>
+</div>

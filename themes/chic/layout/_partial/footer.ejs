@@ -1,5 +1,9 @@
-<footer id="footer" class="footer">
-    <div class="copyright">
-        <span>© <%= config.author %> | Powered by <a href="https://hexo.io" target="_blank">Hexo</a> & <a href="https://github.com/Siricee/hexo-theme-Chic" target="_blank">Chic</a></span>
-    </div>
+<footer id="footer" class="site-footer site-frame">
+    <span>© <%= config.author %> · Since 2020</span>
+    <nav aria-label="站外与订阅">
+        <a href="<%= theme.links.Github %>">GitHub ↗</a>
+        <a href="<%= theme.links.Publish %>">掘金 ↗</a>
+        <a href="<%= theme.links.Link %>">doc-site.works ↗</a>
+        <a href="<%= url_for('/' + config.feed.path) %>">订阅 RSS</a>
+    </nav>
 </footer>

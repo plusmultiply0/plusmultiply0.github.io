@@ -5,7 +5,7 @@
 # Site
 title: plusmultiply0's blog
 subtitle: ''
-description: 'personal blog'
+description: 'plusmultiply0 的个人博客，记录编程实践、读书心得和每年的生活。'
 keywords: blog,notes,life
 author: plusmultiply0
 language: zh-CN
@@ -117,6 +117,6 @@ feed:
   content_limit: 140
   content_limit_delim: ' '
   order_by: -date
-  icon: icon.png
+  icon: favicon.ico
   autodiscovery: true
   template:

@@ -1,0 +1,78 @@
+# slug 取自文章文件名，区分大小写。未列入的文章仍会出现在「全部」。
+topics:
+  tech:
+    label: 技术
+    posts:
+      - use-vba-in-excel
+      - pull-request-for-RSSHub
+      - notes-and-tips-about-Github
+      - hexo-blog-notes
+      - hello-world
+  translation:
+    label: 翻译
+    posts:
+      - translation-Why-You-Should-Use-Picture-Tag-Instead-of-Img-Tag
+      - translation-use-cookies-in-Nextjs
+      - transaltion-Introduction-to-Blitz-js
+      - transaltion-Using-Service-Worker-with-React
+      - my-thoughts-about-translaion
+      - translation-Packaging-a-UI-Library-for-Distribution
+      - Thoughts-after-the-first-translation
+      - translation-javascript-eight-tips
+  campus:
+    label: 校园
+    posts:
+      - The-summary-and-reflection-of-university
+      - summary-of-graduation-design
+
+# 每年追加一项。读书和年记两个筛选分组自动生成，可以只填其中一篇。
+# 2021 的书单在年记中。2022 按原文自报的 166 本计，分项合计 165 本。
+years:
+  - year: 2021
+    diary: Summary-of-2021
+    title: 在零碎的时间里读书
+    summary: 从手机上的一份书单，写到下一年的学习计划。
+    reading: Summary-of-2021
+    anchor: 回顾今年
+    books: 36
+    note: 饭后、睡前，拿出手机翻几页。第一份书单就这样写进了年终总结。
+  - year: 2022
+    diary: summary-of-2022
+    title: 重新回到课堂
+    summary: 一边申请复学，一边跟着网课读完了一个学期。
+    reading: reading-summary-of-2022
+    books: 166
+    note: 年初还在读纸书，后来换成了手机，腾不出手的时候就听书。
+  - year: 2023
+    diary: summary-of-2023
+    title: 毕业，工作，备考
+    summary: 拿到毕业证、开始上班，备考的目标也换了好几次。
+    reading: reading-summary-of-2023
+    books: 227
+    note: 这一年每天都读。为了留下阅读记录，我还给微信读书开了月卡。
+  - year: 2024
+    diary: summary-of-2024
+    title: 工作以外的生活
+    summary: 拿到驾照，试着用程序帮家里人，也去了一趟滕王阁。
+    reading: reading-summary-of-2024
+    books: 157
+    note: 过了头两个月，每天只留五到十分钟看书，其余时间都在听。
+  - year: 2025
+    diary: summary-of-2025
+    title: 回到学校，开始做研究
+    summary: 从准备复试到做第一轮实验，中间有几次计划赶不上变化。
+    reading: reading-summary-of-2025
+    books: 24
+    note: 开学后读得少了，年底挑出三本喜欢的书，其中一本是李飞飞的《我看见的世界》。
+
+# 每篇最多手选一篇延伸阅读。没选的文章会提供同主题的文章入口。
+related:
+  hello-world: hexo-blog-notes
+  hexo-blog-notes: notes-and-tips-about-Github
+  notes-and-tips-about-Github: pull-request-for-RSSHub
+  pull-request-for-RSSHub: notes-and-tips-about-Github
+  use-vba-in-excel: pull-request-for-RSSHub
+  Thoughts-after-the-first-translation: my-thoughts-about-translaion
+  my-thoughts-about-translaion: Thoughts-after-the-first-translation
+  summary-of-graduation-design: The-summary-and-reflection-of-university
+  The-summary-and-reflection-of-university: summary-of-graduation-design
