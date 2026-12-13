@@ -26,7 +26,16 @@ hexo.extend.generator.register('hello-world-alias', function (locals) {
   };
 });
 
-// Hexo 4 generates post assets even when their draft is omitted from the build.
+// The older Markdown renderer slugified the escaped ampersand in this title.
+hexo.extend.filter.register('after_post_render', function (post) {
+  if (post.slug === 'transaltion-Introduction-to-Blitz-js') {
+    post.content = post.content.replace('<h4 id="安装-基础用法">',
+      '<span id="安装-amp-基础用法"></span><h4 id="安装-基础用法">');
+  }
+  return post;
+});
+
+// The asset generator also visits posts omitted from the public build.
 // Use the same selection as the post generator so --draft still works locally.
 hexo.extend.filter.register('after_generate', function () {
   const included = new Set(this.locals.get('posts').toArray().map(post => post._id));

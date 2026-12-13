@@ -9,10 +9,23 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - run: npm run audit
+
   pages:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     env:
       TZ: Asia/Shanghai
@@ -28,7 +41,7 @@ jobs:
       # public/ still contains tracked files from the old site.
       - run: npm run clean
       - run: npm run build -- --bail
-      - name: Check articles, links, feed and a new post in memory
+      - name: Check articles, links, feed and a new post in isolation
         run: npm test
       - name: Save the verified site for this source revision
         uses: actions/upload-artifact@v7

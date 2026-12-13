@@ -4,14 +4,34 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { parseDOM, DomUtils } = require('htmlparser2');
+const { parseDocument, DomUtils } = require('htmlparser2');
+const yaml = require('yaml');
 const sax = require('sax');
 const legacy = require('./permalinks.json');
 
 const root = path.join(__dirname, '..');
 const output = path.join(root, 'public');
 const origin = 'https://plusmultiply0.github.io';
-const models = JSON.parse(fs.readFileSync(path.join(root, 'db.json'), 'utf8')).models;
+const source = path.join(root, 'source');
+const dataFile = name => yaml.parse(fs.readFileSync(path.join(source, '_data', name + '.yml'), 'utf8'));
+
+// Read the source independently of Hexo's cache and generated routes.
+function articles(dir) {
+  if (!fs.existsSync(path.join(source, dir))) return [];
+  return fs.readdirSync(path.join(source, dir)).filter(file => file.endsWith('.md')).map(file => {
+    const raw = fs.readFileSync(path.join(source, dir, file), 'utf8');
+    const header = raw.match(/^\uFEFF?---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
+    const meta = header ? yaml.parse(header[1]) : {};
+    const name = path.basename(file, '.md');
+    return { ...meta, slug: name };
+  });
+}
+const drafts = articles('_drafts');
+const posts = [];
+for (const post of articles('_posts')) {
+  if (post.published === false) drafts.push(post);
+  else posts.push(post);
+}
 const files = new Set(fs.readdirSync(output, { recursive: true })
   .filter(name => fs.statSync(path.join(output, name)).isFile())
   .map(name => '/' + name.replaceAll('\\', '/')));
@@ -19,7 +39,7 @@ const read = name => fs.readFileSync(path.join(output, name), 'utf8');
 const all = (nodes, match) => DomUtils.findAll(match, nodes);
 const named = (nodes, tag) => all(nodes, el => el.name === tag);
 const matchClass = (nodes, cls) => all(nodes, el => (el.attribs.class || '').split(/\s+/).includes(cls));
-const text = el => DomUtils.getText(el).trim();
+const text = el => DomUtils.textContent(el).trim();
 const href = el => el.attribs.href;
 const pathname = url => decodeURIComponent(url.pathname);
 const localPath = ref => pathname(new URL(ref, origin));
@@ -29,7 +49,7 @@ const ids = new Map();
 for (const file of files) {
   if (!file.endsWith('/index.html')) continue;
   const route = file.slice(0, -'index.html'.length);
-  const doc = parseDOM(read(file), { decodeEntities: true });
+  const doc = parseDocument(read(file)).children;
   pages.set(route, doc);
   ids.set(route, new Set(all(doc, el => el.attribs.id).map(el => el.attribs.id)));
 }
@@ -58,7 +78,11 @@ for (const [route, doc] of pages) {
     }
   }
 }
-for (const [, raw] of read('/css/style.css').matchAll(/url\(\s*['"]?([^'")\s]+)/g)) {
+const css = read('/css/style.css');
+assert(css.includes('.post-index-row') && css.includes('.post-content figure.highlight .gutter'),
+  'Stylus did not compile the article list or code styles');
+assert(!css.includes('$hight-gutter'), 'Unresolved gutter color');
+for (const [, raw] of css.matchAll(/url\(\s*['"]?([^'")\s]+)/g)) {
   checkTarget('/css/style.css', raw);
 }
 
@@ -83,7 +107,7 @@ for (const route of nav) {
   assert.deepEqual(named(mainNav.children, 'a').map(href), nav, 'Navigation at ' + route);
   assert(links(route, 'site-footer').includes('/atom.xml'), 'Missing subscription at ' + route);
 }
-const posts = models.Post.filter(post => post.published);
+checkTarget('/2020/10/25/transaltion-Introduction-to-Blitz-js/', '#安装-amp-基础用法');
 const bySlug = new Map(posts.map(post => [post.slug, post]));
 assert.equal(index.length, posts.length, 'Article count differs from published source count');
 assert.equal(new Set(index).size, posts.length, 'Duplicate article in /posts/');
@@ -99,9 +123,8 @@ for (const route of index) {
   const content = matchClass(page(route), 'post-content')[0];
   assert(content && (text(content) || named(content.children, 'img').length), 'Empty post ' + route);
   for (const [kind, cls] of [['Tag', 'post-tags'], ['Category', 'post-category']]) {
-    const ids = models['Post' + kind].filter(row => row.post_id === post._id)
-      .map(row => row[kind.toLowerCase() + '_id']);
-    const expected = models[kind].filter(entry => ids.includes(entry._id)).map(entry => entry.name);
+    const terms = kind === 'Tag' ? (post.tags ?? post.tag) : (post.categories ?? post.category);
+    const expected = [...new Set([terms].flat(Infinity).filter(Boolean).map(String))];
     const actual = matchClass(page(route), cls).flatMap(el => named(el.children, 'a'))
       .map(el => text(el).replace(/^# /, ''));
     assert.deepEqual(actual.sort(), expected.sort(), 'Incorrect ' + kind + ' at ' + route);
@@ -115,9 +138,9 @@ for (const route of index) {
 }
 assert.deepEqual(dates, [...dates].sort((a, b) => b - a), 'Posts must be newest first');
 assert.deepEqual(links('/', 'recent-list'), index.slice(0, 5));
-const home = models.Data.find(row => row._id === 'home').data;
+const home = dataFile('home');
 assert.deepEqual(links('/', 'featured-list').map(slugOf), home.featured.map(item => item.slug));
-const series = models.Data.find(row => row._id === 'series').data;
+const series = dataFile('series');
 const years = series.years.slice().sort((a, b) => a.year - b.year);
 for (const [field, route, cls] of [['diary', '/years/', 'year-entry'], ['reading', '/reading/', 'reading-entry']]) {
   const expected = years.map(row => row[field]).filter(Boolean);
@@ -149,29 +172,38 @@ for (const group of ['tag', 'category']) {
 }
 
 // Draft assets may be generated in a dated folder even when the draft itself is hidden.
-for (const draft of models.Post.filter(post => !post.published)) {
-  for (const file of files) assert(!file.includes('/' + draft.slug + '/'), 'Draft content ' + file);
+for (const draft of drafts) {
+  for (const file of files) {
+    const dated = file.match(/^\/\d{4}\/\d{2}\/\d{2}\/([^/]+)\//);
+    assert(dated?.[1] !== draft.slug && !file.startsWith('/_drafts/'), 'Draft content ' + file);
+  }
 }
-for (const asset of models.PostAsset) {
-  if (asset._id.startsWith('source/_drafts/')) continue;
-  const post = posts.find(item => item._id === asset.post);
-  if (!post) continue;
+for (const post of posts) {
+  const assets = path.join(source, '_posts', post.slug);
+  if (!fs.existsSync(assets)) continue;
   const route = index.find(url => slugOf(url) === post.slug);
-  const target = localPath(route) + asset.slug.replaceAll('\\', '/');
-  assert(files.has(target), 'Missing article asset ' + target);
-  assert(fs.readFileSync(path.join(root, asset._id)).equals(fs.readFileSync(path.join(output, target))),
-    'Article asset differs from original ' + target);
+  for (const name of fs.readdirSync(assets, { recursive: true })) {
+    const original = path.join(assets, name);
+    if (!fs.statSync(original).isFile()) continue;
+    const target = localPath(route) + name.replaceAll('\\', '/');
+    assert(files.has(target), 'Missing article asset ' + target);
+    assert(fs.readFileSync(original).equals(fs.readFileSync(path.join(output, target))),
+      'Article asset differs from original ' + target);
+  }
 }
 
 const xml = read('/atom.xml');
 sax.parser(true).write(xml).close();
-const feed = named(parseDOM(xml, { xmlMode: true, decodeEntities: true }), 'feed')[0];
+const feed = named(parseDocument(xml, { xmlMode: true }).children, 'feed')[0];
 assert.equal(feed.attribs.xmlns, 'http://www.w3.org/2005/Atom');
 assert.equal(text(named(feed.children, 'icon')[0]), origin + '/favicon.ico');
 assert(files.has('/favicon.ico'));
 const entries = named(feed.children, 'entry');
 assert.equal(entries.length, Math.min(index.length, 20));
 entries.forEach((entry, i) => {
+  const summary = named(entry.children, 'summary')[0];
+  assert(summary && text(summary) && !summary.children.some(node => node.type === 'tag'),
+    'Expected a plain text Atom summary at ' + index[i]);
   const link = href(named(entry.children, 'link')[0]);
   assert.equal(new URL(link).origin, origin);
   assert.equal(localPath(link), localPath(index[i]));
