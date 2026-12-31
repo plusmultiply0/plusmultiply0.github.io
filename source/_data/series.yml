@@ -64,6 +64,10 @@ years:
     reading: reading-summary-of-2025
     books: 24
     note: 开学后读得少了，年底挑出三本喜欢的书，其中一本是李飞飞的《我看见的世界》。
+  - year: 2026
+    diary: summary-of-2026
+    title: 从课程作业到开题
+    summary: 九月给 OpenCode 做了个换肤工具。十二月租了张显卡，验证想法快了不少。
 
 # 每篇最多手选一篇延伸阅读。没选的文章会提供同主题的文章入口。
 related:
