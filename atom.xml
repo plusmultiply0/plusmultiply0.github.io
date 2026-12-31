@@ -11,7 +11,20 @@
   <rights>All rights reserved 2026, plusmultiply0</rights>
   <subtitle>plusmultiply0 的个人博客，记录编程实践、读书心得和每年的生活。</subtitle>
   <title>plusmultiply0's blog</title>
-  <updated>2026-12-31T10:48:22.000Z</updated>
+  <updated>2026-12-31T10:58:19.000Z</updated>
+  <entry>
+    <author>
+      <name>plusmultiply0</name>
+    </author>
+    <category term="notes" scheme="https://plusmultiply0.github.io/categories/notes/"/>
+    <category term="summary" scheme="https://plusmultiply0.github.io/tags/summary/"/>
+    <id>https://plusmultiply0.github.io/2026/12/31/reading-summary-of-2026/</id>
+    <link href="https://plusmultiply0.github.io/2026/12/31/reading-summary-of-2026/"/>
+    <published>2026-12-31T10:58:19.000Z</published>
+    <summary>全书字数合计 1,502,031（已知 18/18 本） 纸书定价合计 ¥632.50（已核实 10/18 本）</summary>
+    <title>2026阅读小结</title>
+    <updated>2026-12-31T10:58:19.000Z</updated>
+  </entry>
   <entry>
     <author>
       <name>plusmultiply0</name>
@@ -276,21 +289,5 @@
     <summary>JavaScript 有个特性：对于相同的代码，可以运行在多个运行时（runtime）环境。其中一个环境，是由众多厂商生产提供的不同版本的浏览器。而另一个，则是运行在服务器端的不同版本的 Nodejs。（附注：你可能需要注意一下 Deno，一个有趣的服务器端运行时环境）</summary>
     <title>[译]打包用于分发的 UI 库</title>
     <updated>2020-09-07T11:08:02.000Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>plusmultiply0</name>
-    </author>
-    <category term="translation" scheme="https://plusmultiply0.github.io/categories/translation/"/>
-    <category term="thoughts" scheme="https://plusmultiply0.github.io/tags/thoughts/"/>
-    <category term="web" scheme="https://plusmultiply0.github.io/tags/web/"/>
-    <category term="tips" scheme="https://plusmultiply0.github.io/tags/tips/"/>
-    <category term="translation" scheme="https://plusmultiply0.github.io/tags/translation/"/>
-    <id>https://plusmultiply0.github.io/2020/07/26/Thoughts-after-the-first-translation/</id>
-    <link href="https://plusmultiply0.github.io/2020/07/26/Thoughts-after-the-first-translation/"/>
-    <published>2020-07-26T14:45:16.000Z</published>
-    <summary>最近参与了 掘金翻译计划，翻译了第一篇 译文 – 英文原文地址，主要就是介绍写 Javascript 应用时，可能遇到的“难题”的解决方法。</summary>
-    <title>第一次翻译后的思考与记录</title>
-    <updated>2020-07-26T14:45:16.000Z</updated>
   </entry>
 </feed>
