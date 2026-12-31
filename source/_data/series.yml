@@ -68,6 +68,9 @@ years:
     diary: summary-of-2026
     title: 从课程作业到开题
     summary: 九月给 OpenCode 做了个换肤工具。十二月租了张显卡，验证想法快了不少。
+    reading: reading-summary-of-2026
+    books: 18
+    note: 今年读了 8 本计算机类的书。往年手算的字数和码洋，这次交给了 AI。
 
 # 每篇最多手选一篇延伸阅读。没选的文章会提供同主题的文章入口。
 related:
